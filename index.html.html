@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special for You ❤</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+      animation: pop 0.8s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h1 { color: #ff4e78; font-size: 24px; }
+    p { color: #444; font-size: 16px; }
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+    button {
+      background: linear-gradient(135deg,#ff4e78,#ff758c);
+      border: none;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 5px;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+    .emoji { font-size: 50px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Apna Naam Likho 👇</h1>
+    <input type="text" id="nameInput" placeholder="Yaha naam likho..." />
+    <br>
+    <button onclick="checkName()">Submit</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function checkName() {
+      const name = document.getElementById("nameInput").value.trim();
+      const msg = document.getElementById("message");
+
+      if (name.toLowerCase() === "adnan") {
+        msg.innerText = "Pura naam btao 😊";
+      } else if (name.toLowerCase() === "adnan saify") {
+        showAsfiyaQuestion();
+      } else {
+        msg.innerText = "😑 Jhoot bolna paap hai... sahi likho!";
+      }
+    }
+
+    function showAsfiyaQuestion() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <h1>Asfiya kon hai? 🤔</h1>
+        <button onclick='rightAnswer()'>Vo meri jaan hai ❤</button>
+        <button onclick='wrongAnswer()'>Vo meri kuch nahi lagti</button>
+        <p id='ansMsg'></p>
+      `;
+    }
+
+    function rightAnswer() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <h1 style='color:#ff4e78;'>Tum bhi, Asfiya ki jaan ho 💕</h1>
+        <p style='font-size:20px;'>I Love You ❤</p>
+      `;
+    }
+
+    function wrongAnswer() {
+      const ans = document.getElementById("ansMsg");
+      ans.innerHTML = "<div class='emoji'>🤬</div><p>Phir se sahi option chuno!</p>";
+    }
+  </script>
+</body>
+</html>
